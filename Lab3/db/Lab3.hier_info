@@ -1,0 +1,580 @@
+|Controleur
+MSC[0] => fourBitComparator:MainComp.i_Bi[0]
+MSC[0] => n4BitAdderSubber:Main.x[0]
+MSC[1] => fourBitComparator:MainComp.i_Bi[1]
+MSC[1] => n4BitAdderSubber:Main.x[1]
+MSC[2] => fourBitComparator:MainComp.i_Bi[2]
+MSC[2] => n4BitAdderSubber:Main.x[2]
+MSC[3] => fourBitComparator:MainComp.i_Bi[3]
+MSC[3] => n4BitAdderSubber:Main.x[3]
+SSC[0] => fourBitComparator:SideComp.i_Bi[0]
+SSC[0] => n4BitAdderSubber:Sec.x[0]
+SSC[1] => fourBitComparator:SideComp.i_Bi[1]
+SSC[1] => n4BitAdderSubber:Sec.x[1]
+SSC[2] => fourBitComparator:SideComp.i_Bi[2]
+SSC[2] => n4BitAdderSubber:Sec.x[2]
+SSC[3] => fourBitComparator:SideComp.i_Bi[3]
+SSC[3] => n4BitAdderSubber:Sec.x[3]
+SSCS => debouncer:SensorDebouncer.i_raw
+HorlogeG => comb.IN1
+HorlogeG => comb.IN1
+HorlogeG => comb.IN1
+HorlogeG => comb.IN1
+HorlogeG => debouncer:SensorDebouncer.i_clock
+HorlogeG => enardFF_2:D0.i_clock
+ResetG => comb.IN1
+ResetG => comb.IN1
+ResetG => comb.IN1
+ResetG => enardFF_2:D1.i_resetBar
+ResetG => enardFF_2:D0.i_resetBar
+MSTL[0] <= enardFF_2:D1.o_q
+MSTL[1] <= MSTL.DB_MAX_OUTPUT_PORT_TYPE
+MSTL[2] <= MSTL.DB_MAX_OUTPUT_PORT_TYPE
+SSTL[0] <= enardFF_2:D1.o_qBar
+SSTL[1] <= SSTL.DB_MAX_OUTPUT_PORT_TYPE
+SSTL[2] <= SSTL.DB_MAX_OUTPUT_PORT_TYPE
+BCD1[0] <= fourBitCounter:MainCounter.o_count[0]
+BCD1[1] <= fourBitCounter:MainCounter.o_count[1]
+BCD1[2] <= fourBitCounter:MainCounter.o_count[2]
+BCD1[3] <= fourBitCounter:MainCounter.o_count[3]
+BCD2[0] <= fourBitCounter:SideCounter.o_count[0]
+BCD2[1] <= fourBitCounter:SideCounter.o_count[1]
+BCD2[2] <= fourBitCounter:SideCounter.o_count[2]
+BCD2[3] <= fourBitCounter:SideCounter.o_count[3]
+
+
+|Controleur|debouncer:SensorDebouncer
+i_raw => int_nextState[1].OUTPUTSELECT
+i_raw => int_nextState[0].OUTPUTSELECT
+i_clock => int_currentState[0].CLK
+i_clock => int_currentState[1].CLK
+o_clean <= Equal1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:YellowCounter
+i_clock => enARdFF_2:ff0.i_clock
+i_clock => enARdFF_2:ff1.i_clock
+i_clock => enARdFF_2:ff2.i_clock
+i_clock => enARdFF_2:ff3.i_clock
+i_resetBar => enARdFF_2:ff0.i_resetBar
+i_resetBar => enARdFF_2:ff1.i_resetBar
+i_resetBar => enARdFF_2:ff2.i_resetBar
+i_resetBar => enARdFF_2:ff3.i_resetBar
+o_count[0] <= enARdFF_2:ff0.o_q
+o_count[1] <= enARdFF_2:ff1.o_q
+o_count[2] <= enARdFF_2:ff2.o_q
+o_count[3] <= enARdFF_2:ff3.o_q
+
+
+|Controleur|fourBitCounter:YellowCounter|enARdFF_2:ff0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:YellowCounter|enARdFF_2:ff1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:YellowCounter|enARdFF_2:ff2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:YellowCounter|enARdFF_2:ff3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:YellowComp
+i_Ai[0] => oneBitComparator:comp0.i_Ai
+i_Ai[1] => oneBitComparator:comp1.i_Ai
+i_Ai[2] => oneBitComparator:comp2.i_Ai
+i_Ai[3] => oneBitComparator:comp3.i_Ai
+i_Bi[0] => oneBitComparator:comp0.i_Bi
+i_Bi[1] => oneBitComparator:comp1.i_Bi
+i_Bi[2] => oneBitComparator:comp2.i_Bi
+i_Bi[3] => oneBitComparator:comp3.i_Bi
+o_GT <= oneBitComparator:comp0.o_GT
+o_LT <= oneBitComparator:comp0.o_LT
+o_EQ <= o_EQ.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:YellowComp|oneBitComparator:comp3
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:YellowComp|oneBitComparator:comp2
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:YellowComp|oneBitComparator:comp1
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:YellowComp|oneBitComparator:comp0
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:MainCounter
+i_clock => enARdFF_2:ff0.i_clock
+i_clock => enARdFF_2:ff1.i_clock
+i_clock => enARdFF_2:ff2.i_clock
+i_clock => enARdFF_2:ff3.i_clock
+i_resetBar => enARdFF_2:ff0.i_resetBar
+i_resetBar => enARdFF_2:ff1.i_resetBar
+i_resetBar => enARdFF_2:ff2.i_resetBar
+i_resetBar => enARdFF_2:ff3.i_resetBar
+o_count[0] <= enARdFF_2:ff0.o_q
+o_count[1] <= enARdFF_2:ff1.o_q
+o_count[2] <= enARdFF_2:ff2.o_q
+o_count[3] <= enARdFF_2:ff3.o_q
+
+
+|Controleur|fourBitCounter:MainCounter|enARdFF_2:ff0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:MainCounter|enARdFF_2:ff1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:MainCounter|enARdFF_2:ff2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:MainCounter|enARdFF_2:ff3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:MainComp
+i_Ai[0] => oneBitComparator:comp0.i_Ai
+i_Ai[1] => oneBitComparator:comp1.i_Ai
+i_Ai[2] => oneBitComparator:comp2.i_Ai
+i_Ai[3] => oneBitComparator:comp3.i_Ai
+i_Bi[0] => oneBitComparator:comp0.i_Bi
+i_Bi[1] => oneBitComparator:comp1.i_Bi
+i_Bi[2] => oneBitComparator:comp2.i_Bi
+i_Bi[3] => oneBitComparator:comp3.i_Bi
+o_GT <= oneBitComparator:comp0.o_GT
+o_LT <= oneBitComparator:comp0.o_LT
+o_EQ <= o_EQ.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:MainComp|oneBitComparator:comp3
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:MainComp|oneBitComparator:comp2
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:MainComp|oneBitComparator:comp1
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:MainComp|oneBitComparator:comp0
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:SideCounter
+i_clock => enARdFF_2:ff0.i_clock
+i_clock => enARdFF_2:ff1.i_clock
+i_clock => enARdFF_2:ff2.i_clock
+i_clock => enARdFF_2:ff3.i_clock
+i_resetBar => enARdFF_2:ff0.i_resetBar
+i_resetBar => enARdFF_2:ff1.i_resetBar
+i_resetBar => enARdFF_2:ff2.i_resetBar
+i_resetBar => enARdFF_2:ff3.i_resetBar
+o_count[0] <= enARdFF_2:ff0.o_q
+o_count[1] <= enARdFF_2:ff1.o_q
+o_count[2] <= enARdFF_2:ff2.o_q
+o_count[3] <= enARdFF_2:ff3.o_q
+
+
+|Controleur|fourBitCounter:SideCounter|enARdFF_2:ff0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:SideCounter|enARdFF_2:ff1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:SideCounter|enARdFF_2:ff2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitCounter:SideCounter|enARdFF_2:ff3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:SideComp
+i_Ai[0] => oneBitComparator:comp0.i_Ai
+i_Ai[1] => oneBitComparator:comp1.i_Ai
+i_Ai[2] => oneBitComparator:comp2.i_Ai
+i_Ai[3] => oneBitComparator:comp3.i_Ai
+i_Bi[0] => oneBitComparator:comp0.i_Bi
+i_Bi[1] => oneBitComparator:comp1.i_Bi
+i_Bi[2] => oneBitComparator:comp2.i_Bi
+i_Bi[3] => oneBitComparator:comp3.i_Bi
+o_GT <= oneBitComparator:comp0.o_GT
+o_LT <= oneBitComparator:comp0.o_LT
+o_EQ <= o_EQ.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:SideComp|oneBitComparator:comp3
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:SideComp|oneBitComparator:comp2
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:SideComp|oneBitComparator:comp1
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|fourBitComparator:SideComp|oneBitComparator:comp0
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1.IN1
+i_Ai => int_LT1.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|enARdFF_2:D1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|enARdFF_2:D0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Main
+AddSubCtrl => y_mod[0].IN0
+AddSubCtrl => y_mod[1].IN0
+AddSubCtrl => y_mod[2].IN0
+AddSubCtrl => y_mod[3].IN0
+AddSubCtrl => oneBitAdder:GEN_ADDER:0:gen_OneBitAdders.i_CarryIn
+x[0] => oneBitAdder:GEN_ADDER:0:gen_OneBitAdders.i_Xi
+x[1] => oneBitAdder:GEN_ADDER:1:gen_OneBitAdders.i_Xi
+x[2] => oneBitAdder:GEN_ADDER:2:gen_OneBitAdders.i_Xi
+x[3] => oneBitAdder:GEN_ADDER:3:gen_OneBitAdders.i_Xi
+y[0] => y_mod[0].IN1
+y[1] => y_mod[1].IN1
+y[2] => y_mod[2].IN1
+y[3] => y_mod[3].IN1
+Sum[0] <= oneBitAdder:GEN_ADDER:0:gen_OneBitAdders.o_Sum
+Sum[1] <= oneBitAdder:GEN_ADDER:1:gen_OneBitAdders.o_Sum
+Sum[2] <= oneBitAdder:GEN_ADDER:2:gen_OneBitAdders.o_Sum
+Sum[3] <= oneBitAdder:GEN_ADDER:3:gen_OneBitAdders.o_Sum
+CarryOut <= oneBitAdder:GEN_ADDER:3:gen_OneBitAdders.o_CarryOut
+ZeroOut <= ZeroOut.DB_MAX_OUTPUT_PORT_TYPE
+OverflowOut <= OverflowOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Main|oneBitAdder:\GEN_ADDER:0:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Main|oneBitAdder:\GEN_ADDER:1:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Main|oneBitAdder:\GEN_ADDER:2:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Main|oneBitAdder:\GEN_ADDER:3:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Sec
+AddSubCtrl => y_mod[0].IN0
+AddSubCtrl => y_mod[1].IN0
+AddSubCtrl => y_mod[2].IN0
+AddSubCtrl => y_mod[3].IN0
+AddSubCtrl => oneBitAdder:GEN_ADDER:0:gen_OneBitAdders.i_CarryIn
+x[0] => oneBitAdder:GEN_ADDER:0:gen_OneBitAdders.i_Xi
+x[1] => oneBitAdder:GEN_ADDER:1:gen_OneBitAdders.i_Xi
+x[2] => oneBitAdder:GEN_ADDER:2:gen_OneBitAdders.i_Xi
+x[3] => oneBitAdder:GEN_ADDER:3:gen_OneBitAdders.i_Xi
+y[0] => y_mod[0].IN1
+y[1] => y_mod[1].IN1
+y[2] => y_mod[2].IN1
+y[3] => y_mod[3].IN1
+Sum[0] <= oneBitAdder:GEN_ADDER:0:gen_OneBitAdders.o_Sum
+Sum[1] <= oneBitAdder:GEN_ADDER:1:gen_OneBitAdders.o_Sum
+Sum[2] <= oneBitAdder:GEN_ADDER:2:gen_OneBitAdders.o_Sum
+Sum[3] <= oneBitAdder:GEN_ADDER:3:gen_OneBitAdders.o_Sum
+CarryOut <= oneBitAdder:GEN_ADDER:3:gen_OneBitAdders.o_CarryOut
+ZeroOut <= ZeroOut.DB_MAX_OUTPUT_PORT_TYPE
+OverflowOut <= OverflowOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Sec|oneBitAdder:\GEN_ADDER:0:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Sec|oneBitAdder:\GEN_ADDER:1:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Sec|oneBitAdder:\GEN_ADDER:2:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Controleur|n4BitAdderSubber:Sec|oneBitAdder:\GEN_ADDER:3:gen_OneBitAdders
+i_CarryIn => int_CarryOut3.IN0
+i_CarryIn => int_CarryOut1.IN0
+i_Xi => int_CarryOut3.IN1
+i_Xi => int_CarryOut1.IN1
+i_Yi => int_CarryOut2.IN1
+i_Yi => o_Sum.IN1
+o_Sum <= o_Sum.DB_MAX_OUTPUT_PORT_TYPE
+o_CarryOut <= o_CarryOut.DB_MAX_OUTPUT_PORT_TYPE
+
+

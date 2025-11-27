@@ -1,0 +1,65 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'HorlogeG'
+Slack : -3.606
+TNS   : -8.053
+
+Type  : Slow 1200mV 85C Model Hold 'HorlogeG'
+Slack : 0.401
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'HorlogeG'
+Slack : -0.861
+TNS   : -5.318
+
+Type  : Slow 1200mV 85C Model Removal 'HorlogeG'
+Slack : -0.745
+TNS   : -1.490
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'HorlogeG'
+Slack : -3.000
+TNS   : -23.560
+
+Type  : Slow 1200mV 0C Model Setup 'HorlogeG'
+Slack : -3.136
+TNS   : -6.277
+
+Type  : Slow 1200mV 0C Model Hold 'HorlogeG'
+Slack : 0.352
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'HorlogeG'
+Slack : -0.684
+TNS   : -4.228
+
+Type  : Slow 1200mV 0C Model Removal 'HorlogeG'
+Slack : -0.618
+TNS   : -1.236
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'HorlogeG'
+Slack : -3.000
+TNS   : -23.560
+
+Type  : Fast 1200mV 0C Model Setup 'HorlogeG'
+Slack : -1.353
+TNS   : -2.350
+
+Type  : Fast 1200mV 0C Model Hold 'HorlogeG'
+Slack : 0.156
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'HorlogeG'
+Slack : 0.080
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'HorlogeG'
+Slack : -0.514
+TNS   : -1.028
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'HorlogeG'
+Slack : -3.000
+TNS   : -20.093
+
+------------------------------------------------------------
